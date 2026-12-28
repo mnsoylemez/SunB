@@ -13,7 +13,7 @@ SunB is a Python application designed to calculate the maximum tilt angles requi
 ## Installation
 
 ### Prerequisites
-- Python 3.8 or higher
+- Python 3.9 or higher
 - Git (for cloning the repository)
 
 ### Steps

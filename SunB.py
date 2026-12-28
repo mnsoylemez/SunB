@@ -14,9 +14,9 @@ import math
 def calculate_solar_vectors(loc_data, start_year):
     """Verilen konum ve yıl için güneş konumu vektörlerini hesaplar."""
     try:
-        start_date = pd.Timestamp(f'{start_year}-01-01 00:00:00', tz='UTC')
-        end_date = pd.Timestamp(f'{start_year + 1}-01-01 00:00:00', tz='UTC')
-        times_utc = pd.date_range(start_date, end_date, freq='10min', inclusive='left')
+        start_date = pd.Timestamp(f'{start_year}-01-01 00:00:00', tz=loc_data['timezone'])
+        end_date = pd.Timestamp(f'{start_year + 1}-01-01 00:00:00', tz=loc_data['timezone'])
+        times_local = pd.date_range(start_date, end_date, freq='10min', inclusive='left')
         
         loc = location.Location(
             latitude=loc_data['latitude'],
@@ -26,7 +26,6 @@ def calculate_solar_vectors(loc_data, start_year):
             name=loc_data['name']
         )
         
-        times_local = times_utc.tz_convert(loc_data['timezone'])
         solpos = loc.get_solarposition(times_local)
         clearsky = loc.get_clearsky(times_local, model='ineichen', solar_position=solpos)
         
