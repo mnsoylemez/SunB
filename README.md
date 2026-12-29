@@ -1,11 +1,11 @@
 # SunB - Solar Panel Tilt Angle Calculator
 
-SunB is a Python application designed to calculate the maximum tilt angles required for solar panels to optimize energy production based on solar position vectors. It uses the `pvlib` library to compute solar positions and energy production for specified locations and generates detailed reports and visualizations.
+SunB is a Python application designed to calculate the maximum tilt angles a sun-tracking solar panel needs, based on solar position vectors. It uses the `pvlib` library to compute solar positions and energy production for specified locations and generates detailed reports and visualizations.
 
 ## Features
 - Calculate solar position vectors for any given location and year.
-- Determine optimal panel tilt angles (East-West, North-South, and total tilt).
-- Estimate energy production based on panel efficiency and area.
+- Determine the tilt angles needed to keep a panel pointed at the sun (East-West, North-South, and total tilt), and their maximum values.
+- Estimate clear-sky energy production of a 1m² sun-tracking panel from direct-beam irradiance (DNI) and panel efficiency.
 - Generate daily and monthly statistics for tilt angles and energy production.
 - Export results to an Excel file with summaries, daily/monthly data, and explanatory notes.
 - Visualize tilt angles and energy production with matplotlib plots embedded in a Tkinter GUI.
@@ -49,6 +49,11 @@ SunB is a Python application designed to calculate the maximum tilt angles requi
 3. **Output**:
    - **Excel File**: Contains sheets for summary, daily data, monthly data, and column descriptions.
    - **Plots**: PNG files for each location showing East-West tilt, North-South tilt, and daily energy production.
+
+## Notes
+- The reported maximum angles are taken over every moment with direct sunlight, including the sun near the horizon, so the yearly maxima are close to 90° for most locations. The daily and monthly sheets and the plots show how the angles vary.
+- Energy figures assume clear sky and direct-beam irradiance only; diffuse light, temperature and system losses are not included.
+- Each location's year follows its own local time.
 
 ## Requirements
 See `requirements.txt` for the list of required Python packages. Key dependencies include:
